@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, ElementRef, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SocialSidebarComponent } from '../social-sidebar/social-sidebar.component';
@@ -6,7 +7,7 @@ import { STORY_VIDEO_URL } from '../../data/content';
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [RouterLink, SocialSidebarComponent],
+  imports: [NgOptimizedImage, RouterLink, SocialSidebarComponent],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss'
 })

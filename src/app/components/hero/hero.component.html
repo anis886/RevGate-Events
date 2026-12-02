@@ -1,6 +1,13 @@
 <section class="hero" aria-labelledby="hero-heading">
   <div class="hero-photo" aria-hidden="true">
-    <img src="assets/images/hero/revgate-egypt-hero.png" alt="" fetchpriority="high">
+    <img
+      ngSrc="assets/images/hero/revgate-egypt-hero.webp"
+      fill
+      priority
+      ngSrcset="640w, 1024w, 1440w"
+      sizes="(max-width: 575px) 100vw, (max-width: 1000px) 82vw, 71vw"
+      alt=""
+    >
   </div>
   <div class="hero-shade"></div>
   <div class="site-shell hero-inner">
@@ -31,7 +38,7 @@
         <i class="bi bi-x-lg" aria-hidden="true"></i>
       </button>
     </div>
-    <video controls playsinline preload="metadata" poster="assets/images/hero/revgate-egypt-hero.png" aria-label="REVGATE EVENTS story video">
+    <video controls playsinline preload="metadata" poster="assets/images/hero/revgate-egypt-hero.webp" aria-label="REVGATE EVENTS story video">
       <source [src]="storyVideoUrl" type="video/mp4">
       Your browser does not support video playback.
     </video>

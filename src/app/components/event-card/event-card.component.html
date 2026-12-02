@@ -1,7 +1,22 @@
 <a class="event-card" [routerLink]="['/events', event().id]" [attr.aria-label]="'View ' + event().title">
   <div class="event-image" [class.event-image--empty]="!event().image" [class.event-image--contain]="event().imageFit === 'contain'">
     @if (event().image) {
-      <img [src]="event().image" [alt]="event().title" loading="lazy">
+      @if (event().imageSrcset; as srcset) {
+        <img
+          [ngSrc]="event().image"
+          fill
+          [ngSrcset]="srcset"
+          sizes="(max-width: 575px) 76vw, (max-width: 900px) 45vw, (max-width: 1199px) 30vw, 240px"
+          [alt]="event().title"
+        >
+      } @else {
+        <img
+          [ngSrc]="event().image"
+          fill
+          sizes="(max-width: 575px) 76vw, (max-width: 900px) 45vw, (max-width: 1199px) 30vw, 240px"
+          [alt]="event().title"
+        >
+      }
     }
     <time class="event-date" [attr.datetime]="event().date">
       <span>{{ parts().month }}</span>

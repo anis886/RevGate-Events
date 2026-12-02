@@ -15,7 +15,29 @@
       </div>
     </div>
     @if (item.image) {
-      <img class="detail-image" [class.detail-image--contain]="item.imageFit === 'contain'" [src]="item.image" [alt]="item.title">
+      @if (item.imageSrcset; as srcset) {
+        <img
+          class="detail-image"
+          [class.detail-image--contain]="item.imageFit === 'contain'"
+          [ngSrc]="item.image"
+          [width]="item.imageWidth ?? 1200"
+          [height]="item.imageHeight ?? 675"
+          [ngSrcset]="srcset"
+          sizes="(max-width: 900px) 92vw, 900px"
+          priority
+          [alt]="item.title"
+        >
+      } @else {
+        <img
+          class="detail-image"
+          [class.detail-image--contain]="item.imageFit === 'contain'"
+          [ngSrc]="item.image"
+          [width]="item.imageWidth ?? 1200"
+          [height]="item.imageHeight ?? 675"
+          priority
+          [alt]="item.title"
+        >
+      }
     }
     @if (item.description) {
       <p class="description">{{ item.description }}</p>
@@ -42,7 +64,14 @@
       <p>{{ item.description }}</p>
     </div>
     @if (item.image) {
-      <img class="detail-image" [src]="item.image" [alt]="item.title">
+      <img
+        class="detail-image"
+        [ngSrc]="item.image"
+        [width]="item.imageWidth ?? 1200"
+        [height]="item.imageHeight ?? 800"
+        priority
+        [alt]="item.title"
+      >
     }
   } @else {
     <div class="page-heading">

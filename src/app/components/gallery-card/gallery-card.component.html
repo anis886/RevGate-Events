@@ -1,1 +1,4 @@
-<a class="gallery-card" [routerLink]="['/gallery',item().id]"><img [src]="item().image" [alt]="item().title" loading="lazy"><span><i class="bi bi-image" aria-hidden="true"></i>{{item().title}}</span></a>
+<a class="gallery-card" [routerLink]="['/gallery', item().id]">
+  <img [ngSrc]="item().image" fill sizes="(max-width: 575px) 48vw, (max-width: 900px) 31vw, 20vw" [alt]="item().title">
+  <span><i class="bi bi-image" aria-hidden="true"></i>{{ item().title }}</span>
+</a>

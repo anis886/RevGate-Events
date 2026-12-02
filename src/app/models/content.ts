@@ -9,10 +9,20 @@ export interface Event {
   tags: string[];
   categories: CategoryId[];
   image: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageSrcset?: string;
   imageFit?: 'cover' | 'contain';
   description: string;
   ticketPrice?: string;
   bookingUrl?: string;
 }
-export interface GalleryItem { id:string; title:string; image:string; description:string; }
+export interface GalleryItem {
+  id: string;
+  title: string;
+  image: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  description: string;
+}
 export interface CommunityStatistic { icon:string; value?:string; label:string; detail?:string; }
