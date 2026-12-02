@@ -1,0 +1,62 @@
+<section class="site-shell detail-page">
+  <a class="text-link" [routerLink]="isEvent() ? '/events' : '/gallery'">
+    <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to {{ isEvent() ? 'events' : 'gallery' }}
+  </a>
+  @if (event(); as item) {
+    <div class="page-heading">
+      <p class="section-kicker">EVENT DETAILS</p>
+      <h1>{{ item.title }}</h1>
+      <div class="detail-meta">
+        <span><i class="bi bi-calendar3" aria-hidden="true"></i> {{ item.date + 'T12:00:00' | date:'d MMMM y' }}</span>
+        @if (item.time) {
+          <span><i class="bi bi-clock" aria-hidden="true"></i> {{ item.time }}</span>
+        }
+        <span><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ item.location }}</span>
+      </div>
+    </div>
+    @if (item.image) {
+      <img class="detail-image" [class.detail-image--contain]="item.imageFit === 'contain'" [src]="item.image" [alt]="item.title">
+    }
+    @if (item.description) {
+      <p class="description">{{ item.description }}</p>
+    }
+    @if (item.tags.length) {
+      <div class="detail-tags">
+        @for (tag of item.tags; track tag) {
+          <span>{{ tag }}</span>
+        }
+      </div>
+    }
+    @if (item.ticketPrice) {
+      <p class="ticket-price"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> {{ item.ticketPrice }}</p>
+    }
+    @if (item.bookingUrl) {
+      <a class="action-button" [href]="item.bookingUrl" target="_blank" rel="noopener noreferrer">
+        Book tickets <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
+    }
+  } @else if (gallery(); as item) {
+    <div class="page-heading">
+      <p class="section-kicker">COMMUNITY / GALLERY</p>
+      <h1>{{ item.title }}</h1>
+      <p>{{ item.description }}</p>
+    </div>
+    @if (item.image) {
+      <img class="detail-image" [src]="item.image" [alt]="item.title">
+    }
+  } @else {
+    <div class="page-heading">
+      @if (isEvent()) {
+        <p class="section-kicker">EVENT DETAILS</p>
+        <h1>EVENT UNAVAILABLE.</h1>
+        <p>This event is currently unavailable or no longer listed.</p>
+        <a class="outline-button" routerLink="/events">Back to Events <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      } @else {
+        <p class="section-kicker">COMMUNITY / GALLERY</p>
+        <h1>GALLERY ITEM UNAVAILABLE.</h1>
+        <p>This gallery item is currently unavailable.</p>
+        <a class="outline-button" routerLink="/gallery">Back to Gallery <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      }
+    </div>
+  }
+</section>

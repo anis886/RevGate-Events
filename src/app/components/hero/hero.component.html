@@ -1,0 +1,39 @@
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-photo" aria-hidden="true">
+    <img src="assets/images/hero/revgate-egypt-hero.png" alt="" fetchpriority="high">
+  </div>
+  <div class="hero-shade"></div>
+  <div class="site-shell hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">CARS / PEOPLE / PLACES / EXPERIENCES / EGYPT</p>
+      <h1 id="hero-heading">MORE EVENTS.<br><span>BIGGER COMMUNITY.</span></h1>
+      <p class="hero-description">REVGATE EVENTS is Egypt’s home for car culture. From iconic builds and car shows to drift, convoys, track days and off-road experiences — we unite enthusiasts, create unforgettable moments, and keep the Egyptian automotive scene moving forward.</p>
+      <div class="hero-actions">
+        <a class="action-button" routerLink="/events">View All Events <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        @if (storyVideoUrl) {
+          <button class="story-button" type="button" (click)="openStory()">
+            <span class="play-circle"><i class="bi bi-play-fill" aria-hidden="true"></i></span>Watch Our Story
+          </button>
+        }
+      </div>
+    </div>
+    <span class="hero-caption">A STRONGER<br>AUTOMOTIVE EGYPT</span>
+  </div>
+  <app-social-sidebar/>
+</section>
+@if (storyVideoUrl) {
+  <dialog #story class="story-dialog" (close)="stopVideo()" aria-labelledby="story-title">
+    <div class="dialog-top">
+      <div>
+        <h2 id="story-title">Driven by People</h2>
+      </div>
+      <button class="icon-button" type="button" (click)="closeStory()" aria-label="Close story">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+    <video controls playsinline preload="metadata" poster="assets/images/hero/revgate-egypt-hero.png" aria-label="REVGATE EVENTS story video">
+      <source [src]="storyVideoUrl" type="video/mp4">
+      Your browser does not support video playback.
+    </video>
+  </dialog>
+}

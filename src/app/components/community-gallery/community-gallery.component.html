@@ -1,0 +1,19 @@
+<section class="community-section" aria-labelledby="community-title">
+  <div class="site-shell community-layout">
+    <div class="section-intro">
+      <h2 id="community-title">COMMUNITY<br>IN FOCUS</h2>
+      <p>PEOPLE. PASSION. PROGRESS.</p>
+      <a routerLink="/gallery" class="outline-button">View Gallery <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="gallery-grid">
+      @for (item of gallery; track item.id) {
+        <app-gallery-card [item]="item"/>
+      } @empty {
+        <div class="empty-state">
+          <i class="bi bi-images" aria-hidden="true"></i>
+          <p>No gallery highlights have been published yet.</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

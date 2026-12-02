@@ -1,0 +1,22 @@
+<section class="statistics" aria-label="Community statistics">
+  <div class="site-shell stats-grid" [class.brand-only]="!statistics.length">
+    @for (stat of statistics; track stat.label) {
+      <div class="stat">
+        <i [class]="'bi bi-' + stat.icon" aria-hidden="true"></i>
+        @if (stat.value) {
+          <strong>{{ stat.value }}</strong>
+        }
+        <div class="stat-copy">
+          <span>{{ stat.label }}</span>
+          @if (stat.detail) {
+            <small>{{ stat.detail }}</small>
+          }
+        </div>
+      </div>
+    }
+    <div class="stat stat-brand">
+      <img src="assets/images/logos/revgate-events.png" alt="REVGATE EVENTS">
+      <span>DRIVEN BY PEOPLE</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+<section class="site-shell page-heading">
+  <p class="section-kicker">REVGATE EVENTS / EXPLORE</p>
+  <h1>ALL <span>EVENTS.</span></h1>
+  <p>Discover car shows, track experiences, convoys and more.</p>
+  @if (service.hasEvents()) {
+    <div class="event-search">
+      <label for="event-search">Find an event</label>
+      <input id="event-search" type="search" class="form-control" placeholder="Event name, location or tag" [value]="service.search()" (input)="service.search.set($any($event.target).value)">
+      @if (service.hasActiveFilters()) {
+        <button class="outline-button" type="button" (click)="service.reset()">Clear filters</button>
+      }
+    </div>
+  }
+</section>
+<app-event-categories/>
+<section class="site-shell listing">
+  @if (service.hasEvents()) {
+    <p aria-live="polite">{{ service.filteredEvents().length }} {{ service.filteredEvents().length === 1 ? 'event' : 'events' }} found</p>
+    <div class="row g-3">
+      @for (item of service.filteredEvents(); track item.id) {
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+          <app-event-card [event]="item"/>
+        </div>
+      } @empty {
+        <div class="col-12">
+          <div class="empty-panel">
+            <i class="bi bi-calendar-x" aria-hidden="true"></i>
+            <h2>No matching events</h2>
+            <p>No events match your search. Try another keyword or category.</p>
+            @if (service.hasActiveFilters()) {
+              <button class="outline-button" type="button" (click)="service.reset()">Clear filters</button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-panel" aria-live="polite">
+      <i class="bi bi-calendar-x" aria-hidden="true"></i>
+      <h2>No events scheduled yet</h2>
+      <p>There are currently no upcoming events listed. New REVGATE EVENTS will appear here once announced.</p>
+    </div>
+  }
+</section>

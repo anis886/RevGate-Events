@@ -1,0 +1,95 @@
+<section class="site-shell info-page">
+  <div class="page-heading">
+    <p class="section-kicker">REVGATE EVENTS / DRIVEN BY PEOPLE</p>
+    <h1>{{ title() }}</h1>
+    <p>{{ description() }}</p>
+  </div>
+  @switch (kind()) {
+    @case ('gallery') {
+      <div class="row g-3">
+        @for (item of gallery; track item.id) {
+          <div class="col-6 col-md-4 col-xl">
+            <app-gallery-card [item]="item"/>
+          </div>
+        } @empty {
+          <div class="col-12">
+            <div class="info-panel">
+              <h2>No gallery items yet</h2>
+              <p>Photos and highlights from REVGATE EVENTS will appear here once published.</p>
+              <a class="outline-button" routerLink="/events">Explore events</a>
+            </div>
+          </div>
+        }
+      </div>
+    }
+    @case ('tickets') {
+      @if (bookableEvents.length) {
+        <div class="info-panel">
+          <label for="ticket-event">Select an event</label>
+          <select class="form-select" id="ticket-event" [value]="selectedEvent()?.id ?? ''" (change)="choice.set($any($event.target).value)">
+            <option value="">Choose an event</option>
+            @for (event of bookableEvents; track event.id) {
+              <option [value]="event.id">{{ event.title }}</option>
+            }
+          </select>
+          <div class="panel-actions">
+            @if (selectedEvent(); as event) {
+              @if (event.bookingUrl) {
+                <a class="action-button" [href]="event.bookingUrl" target="_blank" rel="noopener noreferrer">Book tickets <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              }
+            } @else {
+              <a class="outline-button" routerLink="/events">Explore events</a>
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="info-panel">
+          <h2>No tickets available yet</h2>
+          <p>Ticket booking is not open yet. Check back once ticket details and booking links are announced.</p>
+          <a class="outline-button" routerLink="/events">Explore events</a>
+        </div>
+      }
+    }
+    @case ('community') {
+      <div class="info-panel" id="social">
+        <h2>Connect with the community</h2>
+        @if (social.length) {
+          @for (link of social; track link.name) {
+            <p>
+              <i [class]="'bi bi-' + link.icon" aria-hidden="true"></i>
+              {{ link.name }} —
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer">Visit channel</a>
+            </p>
+          }
+        } @else {
+          <p>Official community channels will be shared here soon.</p>
+        }
+        <a class="action-button" routerLink="/gallery">View Gallery</a>
+      </div>
+    }
+    @case ('partners') {
+      <div class="info-panel">
+        <h2>Partner with REVGATE</h2>
+        <p>Official partner information will be published here once announced.</p>
+        <a class="outline-button" routerLink="/contact">Contact</a>
+      </div>
+    }
+    @case ('contact') {
+      <div class="info-panel">
+        <h2>Contact information</h2>
+        <p>Official contact details will be published here soon.</p>
+        <a class="outline-button" routerLink="/">Return home</a>
+      </div>
+    }
+    @case ('about') {
+      <div class="info-panel">
+        <h2>More than cars.</h2>
+        <p>From automotive builds to shared experiences, REVGATE EVENTS brings together cars, people and places across Egypt.</p>
+        <a class="action-button" routerLink="/events">Explore events</a>
+      </div>
+    }
+    @default {
+      <a class="outline-button" routerLink="/">Return home</a>
+    }
+  }
+</section>

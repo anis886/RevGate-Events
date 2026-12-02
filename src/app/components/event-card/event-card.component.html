@@ -1,0 +1,29 @@
+<a class="event-card" [routerLink]="['/events', event().id]" [attr.aria-label]="'View ' + event().title">
+  <div class="event-image" [class.event-image--empty]="!event().image" [class.event-image--contain]="event().imageFit === 'contain'">
+    @if (event().image) {
+      <img [src]="event().image" [alt]="event().title" loading="lazy">
+    }
+    <time class="event-date" [attr.datetime]="event().date">
+      <span>{{ parts().month }}</span>
+      <strong>{{ parts().day }}</strong>
+      <small>{{ parts().year }}</small>
+    </time>
+  </div>
+  <div class="event-info">
+    <div class="event-text">
+      <h3>{{ event().title }}</h3>
+      <p><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ event().location }}</p>
+      @if (event().time) {
+        <p class="event-time"><i class="bi bi-clock" aria-hidden="true"></i> {{ event().time }}</p>
+      }
+    </div>
+    <span class="round-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+  </div>
+  @if (event().tags.length) {
+    <div class="tags">
+      @for (tag of event().tags; track tag) {
+        <span>{{ tag }}</span>
+      }
+    </div>
+  }
+</a>
